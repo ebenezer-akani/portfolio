@@ -3,38 +3,39 @@
 
 <head>
 
-    <!-- Basic setup -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Ebenezer Baloyi | Portfolio</title>
 
     <!-- Google Fonts -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- Main Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
-
-    <!-- Signature Logo Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
-          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 
     <!-- Icons -->
+
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <!-- CSS -->
-    <link rel="stylesheet"
-          href="css/style.css">
+
+    <link rel="stylesheet" href="css/style.css">
 
 </head>
 
 <body>
+
+    <!-- Animated Background -->
+
+    <div class="bg-blur blur-one"></div>
+
+    <div class="bg-blur blur-two"></div>
+
+    <div id="stars"></div>
 
     <!-- Navigation -->
 
@@ -62,19 +63,17 @@
 
             </ul>
 
-            <div class="nav-social">
+            <div class="social-icons">
 
-                <a href="https://github.com/ebenezer-akani"
-                   target="_blank">
+                <a href="https://github.com/ebenezer-akani" target="_blank">
 
-                    <i class="fa-brands fa-github"></i>
+                    <i class="fab fa-github"></i>
 
                 </a>
 
-                <a href="https://www.linkedin.com/in/ebenezer-baloyi-b634822a4/"
-                   target="_blank">
+                <a href="https://www.linkedin.com/in/ebenezer-baloyi-b634822a4/" target="_blank">
 
-                    <i class="fa-brands fa-linkedin"></i>
+                    <i class="fab fa-linkedin"></i>
 
                 </a>
 
@@ -88,13 +87,13 @@
 
     <section class="hero" id="home">
 
-        <div class="hero-text">
+        <div class="hero-left">
 
-            <p class="welcome">
+            <span class="tag">
 
-                Hello, I'm 👋
+                SOFTWARE ENGINEER
 
-            </p>
+            </span>
 
             <h1>
 
@@ -110,33 +109,49 @@
 
             <p>
 
-                Information Technology student at
-                North-West University with a passion
-                for software development, databases,
-                networking and artificial intelligence.
+                Turning ideas into software that solves real-world problems.
+
+                Passionate about Software Engineering,
+
+                Databases,
+
+                Networking,
+
+                Artificial Intelligence,
+
+                and building technology that makes a difference.
 
             </p>
 
-            <div class="hero-buttons">
+            <div class="buttons">
 
-                <a href="files/CV.pdf"
-                   class="btn">
+                <a href="files/CV.pdf" class="primary">
 
-                    Download CV
+                    <i class="fa-solid fa-file"></i>
+
+                    Resume
 
                 </a>
 
                 <a href="https://github.com/ebenezer-akani"
-                   target="_blank"
-                   class="btn-outline">
+
+                    target="_blank"
+
+                    class="secondary">
+
+                    <i class="fab fa-github"></i>
 
                     GitHub
 
                 </a>
 
                 <a href="https://www.linkedin.com/in/ebenezer-baloyi-b634822a4/"
-                   target="_blank"
-                   class="btn-outline">
+
+                    target="_blank"
+
+                    class="secondary">
+
+                    <i class="fab fa-linkedin"></i>
 
                     LinkedIn
 
@@ -146,12 +161,17 @@
 
         </div>
 
-        <div class="hero-image">
+        <div class="hero-right">
 
-            <div class="image-circle">
+            <div class="image-box">
+
+                <div class="ring"></div>
+
+                <div class="ring ring-two"></div>
 
                 <img src="images/profile.jpeg"
-                     alt="Ebenezer Baloyi">
+
+                    alt="Ebenezer Baloyi">
 
             </div>
 
@@ -159,27 +179,87 @@
 
     </section>
 
-    <!-- Scroll -->
+    <!-- About Preview -->
 
-    <div class="scroll-down">
+    <section class="preview">
 
-        <i class="fa-solid fa-computer-mouse"></i>
+        <div class="glass-card">
 
-        <span>Scroll Down</span>
+            <i class="fa-solid fa-code"></i>
 
-    </div>
+            <h3>Software Development</h3>
 
-    <!-- Future Sections -->
+            <p>
 
-    <section id="about"></section>
+                Desktop applications, websites and modern software solutions.
 
-    <section id="skills"></section>
+            </p>
 
-    <section id="projects"></section>
+        </div>
 
-    <section id="contact"></section>
+        <div class="glass-card">
 
-    <!-- JavaScript -->
+            <i class="fa-solid fa-database"></i>
+
+            <h3>Databases</h3>
+
+            <p>
+
+                SQL Server, MySQL, Database Design and Management.
+
+            </p>
+
+        </div>
+
+        <div class="glass-card">
+
+            <i class="fa-solid fa-network-wired"></i>
+
+            <h3>Networking</h3>
+
+            <p>
+
+                Cisco Packet Tracer, VLANs, Routing and Network Security.
+
+            </p>
+
+        </div>
+
+        <div class="glass-card">
+
+            <i class="fa-solid fa-robot"></i>
+
+            <h3>Artificial Intelligence</h3>
+
+            <p>
+
+                Machine Learning, Intelligent Systems and Automation.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Placeholder Sections -->
+
+    <section id="about">
+
+    </section>
+
+    <section id="skills">
+
+    </section>
+
+    <section id="projects">
+
+    </section>
+
+    <section id="contact">
+
+    </section>
+
+    <!-- JS -->
 
     <script src="js/script.js"></script>
 
