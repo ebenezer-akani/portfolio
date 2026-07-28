@@ -1,5 +1,3 @@
-
-
 *{
     margin:0;
     padding:0;
@@ -22,6 +20,10 @@ body{
     overflow-x:hidden;
 
     position:relative;
+
+    opacity:0;
+
+    transition:opacity .6s ease;
 
 }
 
@@ -81,14 +83,55 @@ BACKGROUND
 
     height:100%;
 
-    background-image:
-    radial-gradient(circle,#ffffff 1px,transparent 1px);
-
-    background-size:80px 80px;
-
-    opacity:.06;
+    overflow:hidden;
 
     z-index:-4;
+
+}
+
+.star{
+
+    position:absolute;
+
+    width:2px;
+
+    height:2px;
+
+    background:white;
+
+    border-radius:50%;
+
+    opacity:.5;
+
+    animation:twinkle linear infinite;
+
+}
+
+@keyframes twinkle{
+
+    0%{
+
+        opacity:.2;
+
+        transform:scale(.5);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.3);
+
+    }
+
+    100%{
+
+        opacity:.2;
+
+        transform:scale(.5);
+
+    }
 
 }
 
@@ -115,6 +158,16 @@ header{
     background:rgba(12,12,14,.55);
 
     border-bottom:1px solid rgba(255,255,255,.08);
+
+    transition:.35s;
+
+}
+
+header.scrolled{
+
+    background:rgba(8,8,8,.92);
+
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
 
 }
 
@@ -147,6 +200,14 @@ header{
     font-weight:700;
 
     letter-spacing:1px;
+
+    transition:.35s;
+
+}
+
+.logo:hover{
+
+    color:silver;
 
 }
 
@@ -422,6 +483,8 @@ PROFILE IMAGE
 
     align-items:center;
 
+    transition:transform .2s ease-out;
+
 }
 
 .image-box img{
@@ -562,7 +625,6 @@ PREVIEW SECTION
 
 }
 
-
 /* =========================
 
 SECTION HEADINGS
@@ -596,7 +658,6 @@ SECTION HEADINGS
     margin-top:15px;
 
 }
-
 
 /* =========================
 
@@ -802,7 +863,6 @@ ABOUT SECTION
 
 }
 
-
 /* =========================
 
 CV SECTION
@@ -819,6 +879,8 @@ CV SECTION
 
 }
 
+
+.resume-card,
 .cv-card{
 
     max-width:700px;
@@ -841,6 +903,7 @@ CV SECTION
 
 }
 
+.resume-card:hover,
 .cv-card:hover{
 
     transform:translateY(-10px);
@@ -849,6 +912,7 @@ CV SECTION
 
 }
 
+.resume-card i,
 .cv-card i{
 
     font-size:4rem;
@@ -859,6 +923,7 @@ CV SECTION
 
 }
 
+.resume-card h3,
 .cv-card h3{
 
     font-size:2rem;
@@ -867,6 +932,7 @@ CV SECTION
 
 }
 
+.resume-card p,
 .cv-card p{
 
     color:#bfbfbf;
@@ -877,6 +943,7 @@ CV SECTION
 
 }
 
+.resume-card a,
 .cv-card a{
 
     text-decoration:none;
@@ -921,6 +988,30 @@ PROJECTS
 
 }
 
+.loading{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:80px;
+
+    color:silver;
+
+}
+
+.loading i{
+
+    font-size:3rem;
+
+    margin-bottom:20px;
+
+}
+
 .project-card{
 
     background:rgba(255,255,255,.05);
@@ -932,6 +1023,10 @@ PROJECTS
     border-radius:25px;
 
     padding:35px;
+
+    display:flex;
+
+    flex-direction:column;
 
     transition:.4s;
 
@@ -971,7 +1066,33 @@ PROJECTS
 
     line-height:1.8;
 
-    margin-bottom:30px;
+    flex:1;
+
+    margin-bottom:25px;
+
+}
+
+.project-info{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+    color:#c7c7c7;
+
+    font-size:.9rem;
+
+}
+
+.project-language{
+
+    color:silver;
+
+    font-weight:600;
 
 }
 
@@ -980,6 +1101,8 @@ PROJECTS
     display:inline-flex;
 
     align-items:center;
+
+    justify-content:center;
 
     gap:10px;
 
@@ -995,6 +1118,8 @@ PROJECTS
 
     transition:.35s;
 
+    margin-top:auto;
+
 }
 
 .project-card a:hover{
@@ -1004,9 +1129,6 @@ PROJECTS
     color:#111;
 
 }
-
-
-
 /* =========================
 
 SKILLS
@@ -1087,8 +1209,6 @@ SKILLS
 
 }
 
-
-
 /* =========================
 
 CONTACT
@@ -1165,12 +1285,6 @@ CONTACT
 
 
 
-/* =========================
-
-COMMON GLASS EFFECT
-
-========================= */
-
 .glass{
 
     background:rgba(255,255,255,.05);
@@ -1183,25 +1297,13 @@ COMMON GLASS EFFECT
 
 }
 
-
-
-/* =========================
-
-SECTION SPACING
-
-========================= */
-
 section{
 
     scroll-margin-top:120px;
 
 }
 
-/* =========================
 
-FOOTER
-
-========================= */
 
 footer{
 
@@ -1232,11 +1334,6 @@ footer p{
 }
 
 
-/* =========================
-
-SCROLLBAR
-
-========================= */
 
 ::-webkit-scrollbar{
 
@@ -1264,10 +1361,9 @@ SCROLLBAR
 
 }
 
-
 /* =========================
 
-SELECTION
+TEXT SELECTION
 
 ========================= */
 
@@ -1278,7 +1374,6 @@ SELECTION
     color:#111;
 
 }
-
 
 /* =========================
 
@@ -1336,6 +1431,7 @@ ANIMATIONS
 
 }
 
+.resume-card,
 .cv-card{
 
     animation:fadeUp 1s ease;
@@ -1361,54 +1457,6 @@ ANIMATIONS
 }
 
 
-/* =========================
-
-HOVER EFFECTS
-
-========================= */
-
-img{
-
-    user-select:none;
-
-}
-
-a{
-
-    transition:.35s;
-
-}
-
-button{
-
-    transition:.35s;
-
-}
-
-.primary:hover{
-
-    transform:translateY(-6px);
-
-}
-
-.secondary:hover{
-
-    transform:translateY(-6px);
-
-}
-
-.logo:hover{
-
-    color:silver;
-
-}
-
-
-/* =========================
-
-RESPONSIVE
-
-========================= */
 
 @media(max-width:1200px){
 
@@ -1473,8 +1521,6 @@ RESPONSIVE
 }
 
 }
-
-
 
 @media(max-width:768px){
 
@@ -1568,8 +1614,6 @@ RESPONSIVE
 
     flex-direction:column;
 
-    width:100%;
-
 }
 
 .about-buttons a{
@@ -1585,8 +1629,6 @@ RESPONSIVE
 }
 
 }
-
-
 
 @media(max-width:500px){
 
@@ -1622,9 +1664,9 @@ RESPONSIVE
 
 .buttons a{
 
-    justify-content:center;
-
     width:100%;
+
+    justify-content:center;
 
 }
 
