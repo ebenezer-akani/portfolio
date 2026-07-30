@@ -1,15 +1,18 @@
-/* ==========================================
-   TYPING ANIMATION
-========================================== */
+/*==================================================
+    TYPING EFFECT
+==================================================*/
 
 const typing = document.getElementById("typing");
 
 const words = [
+
     "Software Developer",
+    "Backend Developer",
     "Database Enthusiast",
-    "AI Enthusiast",
+    "Artificial Intelligence",
     "System Administrator",
     "Problem Solver"
+
 ];
 
 let wordIndex = 0;
@@ -18,19 +21,19 @@ let deleting = false;
 
 function typeEffect() {
 
-    const current = words[wordIndex];
+    const currentWord = words[wordIndex];
 
     if (!deleting) {
 
-        typing.textContent = current.substring(0, charIndex);
+        typing.textContent = currentWord.substring(0, charIndex);
 
         charIndex++;
 
-        if (charIndex > current.length) {
+        if (charIndex > currentWord.length) {
 
             deleting = true;
 
-            setTimeout(typeEffect, 1200);
+            setTimeout(typeEffect, 1500);
 
             return;
 
@@ -38,7 +41,7 @@ function typeEffect() {
 
     } else {
 
-        typing.textContent = current.substring(0, charIndex);
+        typing.textContent = currentWord.substring(0, charIndex);
 
         charIndex--;
 
@@ -64,9 +67,10 @@ function typeEffect() {
 
 typeEffect();
 
-/* ==========================================
-   BACKGROUND STARS
-========================================== */
+
+/*==================================================
+    STARRY BACKGROUND
+==================================================*/
 
 const stars = document.getElementById("stars");
 
@@ -80,17 +84,20 @@ for (let i = 0; i < 180; i++) {
 
     star.style.top = Math.random() * 100 + "vh";
 
-    star.style.animationDuration = (2 + Math.random() * 6) + "s";
+    star.style.animationDuration =
+        (2 + Math.random() * 5) + "s";
 
-    star.style.animationDelay = Math.random() * 6 + "s";
+    star.style.animationDelay =
+        Math.random() * 6 + "s";
 
     stars.appendChild(star);
 
 }
 
-/* ==========================================
-   NAVBAR SCROLL EFFECT
-========================================== */
+
+/*==================================================
+    HEADER SCROLL EFFECT
+==================================================*/
 
 const header = document.querySelector("header");
 
@@ -100,7 +107,9 @@ window.addEventListener("scroll", () => {
 
         header.classList.add("scrolled");
 
-    } else {
+    }
+
+    else {
 
         header.classList.remove("scrolled");
 
@@ -108,9 +117,9 @@ window.addEventListener("scroll", () => {
 
 });
 
-/* ==========================================
-   SCROLL REVEAL ANIMATION
-========================================== */
+/*==================================================
+    SECTION FADE-IN ANIMATION
+==================================================*/
 
 const sections = document.querySelectorAll("section");
 
@@ -138,7 +147,7 @@ sections.forEach(section => {
 
     section.style.opacity = "0";
 
-    section.style.transform = "translateY(80px)";
+    section.style.transform = "translateY(70px)";
 
     section.style.transition = ".9s ease";
 
@@ -146,45 +155,133 @@ sections.forEach(section => {
 
 });
 
-/* ==========================================
-   FLOATING PROFILE IMAGE
-========================================== */
 
-const image = document.querySelector(".image-box");
+/*==================================================
+    ACTIVE NAVIGATION LINK
+==================================================*/
 
-if (image) {
+const navLinks = document.querySelectorAll(".nav-links a");
 
-    document.addEventListener("mousemove", (e) => {
+window.addEventListener("scroll", () => {
 
-        const x = (window.innerWidth / 2 - e.clientX) / 45;
+    let current = "";
 
-        const y = (window.innerHeight / 2 - e.clientY) / 45;
+    sections.forEach(section => {
 
-        image.style.transform = `translate(${x}px, ${y}px)`;
+        const sectionTop = section.offsetTop - 180;
+
+        const sectionHeight = section.offsetHeight;
+
+        if (
+
+            pageYOffset >= sectionTop &&
+            pageYOffset < sectionTop + sectionHeight
+
+        ) {
+
+            current = section.getAttribute("id");
+
+        }
 
     });
 
-}
+    navLinks.forEach(link => {
 
-/* ==========================================
-   BUTTON HOVER EFFECT
-========================================== */
+        link.classList.remove("active");
 
-const buttons = document.querySelectorAll(".primary, .secondary");
+        if (
 
-buttons.forEach(button => {
+            link.getAttribute("href") === "#" + current
 
-    button.addEventListener("mouseenter", () => {
+        ) {
 
-        button.style.transition = ".35s";
+            link.classList.add("active");
+
+        }
 
     });
 
 });
 
-/* ==========================================
-   PAGE FADE-IN
-========================================== */
+
+/*==================================================
+    SMOOTH SCROLL
+==================================================*/
+
+navLinks.forEach(link => {
+
+    link.addEventListener("click", function(e) {
+
+        e.preventDefault();
+
+        const target = document.querySelector(
+
+            this.getAttribute("href")
+
+        );
+
+        if (target) {
+
+            target.scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+    });
+
+});
+
+/*==================================================
+    3D PROFILE IMAGE MOVEMENT
+==================================================*/
+
+const profileBox = document.querySelector(".image-box");
+
+if (profileBox) {
+
+    document.addEventListener("mousemove", (e) => {
+
+        const x = (window.innerWidth / 2 - e.clientX) / 30;
+        const y = (window.innerHeight / 2 - e.clientY) / 30;
+
+        profileBox.style.transform =
+            `rotateY(${-x}deg) rotateX(${y}deg)`;
+
+    });
+
+    document.addEventListener("mouseleave", () => {
+
+        profileBox.style.transform =
+            "rotateY(0deg) rotateX(0deg)";
+
+    });
+
+}
+
+/*==================================================
+    BUTTON HOVER GLOW
+==================================================*/
+
+const allButtons = document.querySelectorAll(
+    ".primary, .secondary, .project-card a, .contact-links a"
+);
+
+allButtons.forEach(button => {
+
+    button.addEventListener("mouseenter", () => {
+
+        button.style.transition = ".35s ease";
+
+    });
+
+});
+
+/*==================================================
+    PAGE LOADER
+==================================================*/
 
 window.addEventListener("load", () => {
 
@@ -192,8 +289,271 @@ window.addEventListener("load", () => {
 
 });
 
-/* ==========================================
-   CONSOLE MESSAGE
-========================================== */
+/*==================================================
+    CARD HOVER EFFECT
+==================================================*/
 
-console.log("Ebenezer Baloyi Portfolio Loaded Successfully");
+const cards = document.querySelectorAll(
+
+    ".glass-card," +
+    ".skill-card," +
+    ".project-card," +
+    ".certificate-card," +
+    ".beyond-card," +
+    ".timeline-card"
+
+);
+
+cards.forEach(card => {
+
+    card.addEventListener("mousemove", (e) => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateX = -(y - rect.height / 2) / 18;
+        const rotateY = (x - rect.width / 2) / 18;
+
+        card.style.transform =
+            `perspective(1000px)
+             rotateX(${rotateX}deg)
+             rotateY(${rotateY}deg)
+             translateY(-8px)`;
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform =
+            "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+
+    });
+
+});
+
+/*==================================================
+    PARALLAX BACKGROUND
+==================================================*/
+
+const blurOne = document.querySelector(".blur-one");
+const blurTwo = document.querySelector(".blur-two");
+
+window.addEventListener("mousemove", (e) => {
+
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+
+    if (blurOne) {
+
+        blurOne.style.transform =
+            `translate(${x * 40}px, ${y * 40}px)`;
+
+    }
+
+    if (blurTwo) {
+
+        blurTwo.style.transform =
+            `translate(${-x * 40}px, ${-y * 40}px)`;
+
+    }
+
+});
+
+/*==================================================
+    ACTIVE NAVIGATION LINK
+==================================================*/
+
+
+/*==================================================
+    CONSOLE MESSAGE
+==================================================*/
+
+console.log("Portfolio Loaded Successfully");
+/*==================================================
+    SMOOTH SCROLL FOR NAVIGATION
+==================================================*/
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+    anchor.addEventListener("click", function (e) {
+
+        e.preventDefault();
+
+        const target = document.querySelector(this.getAttribute("href"));
+
+        if (target) {
+
+            target.scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+    });
+
+});
+
+
+/*==================================================
+    BACK TO TOP BUTTON
+==================================================*/
+
+const backToTop = document.createElement("button");
+
+backToTop.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+
+backToTop.className = "back-to-top";
+
+document.body.appendChild(backToTop);
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 500) {
+
+        backToTop.classList.add("show");
+
+    }
+
+    else {
+
+        backToTop.classList.remove("show");
+
+    }
+
+});
+
+backToTop.addEventListener("click", () => {
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+});
+
+
+/*==================================================
+    SCROLL PROGRESS BAR
+==================================================*/
+
+const progressBar = document.createElement("div");
+
+progressBar.className = "progress-bar";
+
+document.body.appendChild(progressBar);
+
+window.addEventListener("scroll", () => {
+
+    const scrollTop = window.scrollY;
+
+    const docHeight =
+
+        document.documentElement.scrollHeight -
+
+        document.documentElement.clientHeight;
+
+    const progress = (scrollTop / docHeight) * 100;
+
+    progressBar.style.width = progress + "%";
+
+});
+
+
+/*==================================================
+    IMAGE LAZY LOADING
+==================================================*/
+
+document.querySelectorAll("img").forEach(image => {
+
+    image.setAttribute("loading", "lazy");
+
+});
+
+
+/*==================================================
+    RIPPLE BUTTON EFFECT
+==================================================*/
+
+document.querySelectorAll(".primary,.secondary").forEach(button => {
+
+    button.addEventListener("click", function (e) {
+
+        const circle = document.createElement("span");
+
+        const diameter = Math.max(
+
+            this.clientWidth,
+
+            this.clientHeight
+
+        );
+
+        const radius = diameter / 2;
+
+        circle.style.width =
+
+            circle.style.height = diameter + "px";
+
+        circle.style.left =
+
+            e.clientX -
+
+            this.getBoundingClientRect().left -
+
+            radius +
+
+            "px";
+
+        circle.style.top =
+
+            e.clientY -
+
+            this.getBoundingClientRect().top -
+
+            radius +
+
+            "px";
+
+        circle.classList.add("ripple");
+
+        const ripple = this.getElementsByClassName("ripple")[0];
+
+        if (ripple) {
+
+            ripple.remove();
+
+        }
+
+        this.appendChild(circle);
+
+    });
+
+});
+
+
+/*==================================================
+    PREVENT RIGHT CLICK (OPTIONAL)
+==================================================*/
+
+// Uncomment if you want to disable right-click
+
+// document.addEventListener("contextmenu", e => e.preventDefault());
+
+
+/*==================================================
+    FINAL MESSAGE
+==================================================*/
+
+console.log("======================================");
+console.log("Ebenezer Baloyi Portfolio Loaded");
+console.log("Backend Developer Portfolio");
+console.log("GitHub API Connected");
+console.log("Animations Loaded");
+console.log("======================================");
