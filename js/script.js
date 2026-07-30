@@ -1,115 +1,126 @@
 /*==================================================
-    TYPING EFFECT
+    PORTFOLIO SCRIPT
 ==================================================*/
+
+/*=========================================
+    TYPING ANIMATION
+=========================================*/
 
 const typing = document.getElementById("typing");
 
 const words = [
-
     "Software Developer",
     "Backend Developer",
     "Database Enthusiast",
-    "Artificial Intelligence",
+    "Artificial Intelligence Engineer",
     "System Administrator",
     "Problem Solver"
-
 ];
 
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
+let currentWord = 0;
 
-function typeEffect() {
+if (typing) {
 
-    const currentWord = words[wordIndex];
+    typing.textContent = words[0];
 
-    if (!deleting) {
+    typing.style.display = "inline-block";
+    typing.style.opacity = "1";
+    typing.style.transform = "translateY(0)";
+    typing.style.transition =
+        "transform .6s ease, opacity .6s ease";
 
-        typing.textContent = currentWord.substring(0, charIndex);
+    setInterval(() => {
 
-        charIndex++;
+        typing.style.transform = "translateY(-30px)";
+        typing.style.opacity = "0";
 
-        if (charIndex > currentWord.length) {
+        setTimeout(() => {
 
-            deleting = true;
+            currentWord++;
 
-            setTimeout(typeEffect, 1500);
+            if (currentWord >= words.length) {
 
-            return;
-
-        }
-
-    } else {
-
-        typing.textContent = currentWord.substring(0, charIndex);
-
-        charIndex--;
-
-        if (charIndex < 0) {
-
-            deleting = false;
-
-            wordIndex++;
-
-            if (wordIndex >= words.length) {
-
-                wordIndex = 0;
+                currentWord = 0;
 
             }
 
-        }
+            typing.style.transition = "none";
 
-    }
+            typing.textContent = words[currentWord];
 
-    setTimeout(typeEffect, deleting ? 45 : 90);
+            typing.style.transform = "translateY(30px)";
+            typing.style.opacity = "0";
+
+            requestAnimationFrame(() => {
+
+                requestAnimationFrame(() => {
+
+                    typing.style.transition =
+                        "transform .6s ease, opacity .6s ease";
+
+                    typing.style.transform = "translateY(0)";
+                    typing.style.opacity = "1";
+
+                });
+
+            });
+
+        }, 600);
+
+    }, 3000);
 
 }
 
-typeEffect();
-
-
-/*==================================================
-    STARRY BACKGROUND
-==================================================*/
+/*=========================================
+    STAR BACKGROUND
+=========================================*/
 
 const stars = document.getElementById("stars");
 
-for (let i = 0; i < 180; i++) {
+if (stars) {
 
-    const star = document.createElement("span");
+    const totalStars =
+        window.innerWidth < 768 ? 90 : 180;
 
-    star.className = "star";
+    for (let i = 0; i < totalStars; i++) {
 
-    star.style.left = Math.random() * 100 + "vw";
+        const star = document.createElement("span");
 
-    star.style.top = Math.random() * 100 + "vh";
+        star.className = "star";
 
-    star.style.animationDuration =
-        (2 + Math.random() * 5) + "s";
+        star.style.left =
+            Math.random() * 100 + "%";
 
-    star.style.animationDelay =
-        Math.random() * 6 + "s";
+        star.style.top =
+            Math.random() * 100 + "%";
 
-    stars.appendChild(star);
+        star.style.animationDuration =
+            (2 + Math.random() * 5) + "s";
+
+        star.style.animationDelay =
+            Math.random() * 6 + "s";
+
+        stars.appendChild(star);
+
+    }
 
 }
 
-
-/*==================================================
+/*=========================================
     HEADER SCROLL EFFECT
-==================================================*/
+=========================================*/
 
 const header = document.querySelector("header");
 
 window.addEventListener("scroll", () => {
 
+    if (!header) return;
+
     if (window.scrollY > 40) {
 
         header.classList.add("scrolled");
 
-    }
-
-    else {
+    } else {
 
         header.classList.remove("scrolled");
 
@@ -117,50 +128,67 @@ window.addEventListener("scroll", () => {
 
 });
 
-/*==================================================
-    SECTION FADE-IN ANIMATION
-==================================================*/
+/*=========================================
+    PAGE FADE IN
+=========================================*/
 
-const sections = document.querySelectorAll("section");
+window.addEventListener("load", () => {
 
-const observer = new IntersectionObserver((entries) => {
-
-    entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-            entry.target.style.opacity = "1";
-
-            entry.target.style.transform = "translateY(0)";
-
-        }
-
-    });
-
-}, {
-
-    threshold: 0.15
+    document.body.style.opacity = "1";
 
 });
+
+/*=========================================
+    SECTION REVEAL
+=========================================*/
+
+const sections =
+    document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(
+
+    entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.style.opacity = "1";
+                entry.target.style.transform =
+                    "translateY(0)";
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold: 0.15
+    }
+
+);
 
 sections.forEach(section => {
 
     section.style.opacity = "0";
 
-    section.style.transform = "translateY(70px)";
+    section.style.transform =
+        "translateY(60px)";
 
-    section.style.transition = ".9s ease";
+    section.style.transition =
+        "opacity .9s ease, transform .9s ease";
 
     observer.observe(section);
 
 });
 
+/*=========================================
+    ACTIVE NAVIGATION
+=========================================*/
 
-/*==================================================
-    ACTIVE NAVIGATION LINK
-==================================================*/
-
-const navLinks = document.querySelectorAll(".nav-links a");
+const navLinks =
+    document.querySelectorAll(".nav-links a");
 
 window.addEventListener("scroll", () => {
 
@@ -168,18 +196,18 @@ window.addEventListener("scroll", () => {
 
     sections.forEach(section => {
 
-        const sectionTop = section.offsetTop - 180;
+        const top =
+            section.offsetTop - 180;
 
-        const sectionHeight = section.offsetHeight;
+        const height =
+            section.offsetHeight;
 
         if (
-
-            pageYOffset >= sectionTop &&
-            pageYOffset < sectionTop + sectionHeight
-
+            window.scrollY >= top &&
+            window.scrollY < top + height
         ) {
 
-            current = section.getAttribute("id");
+            current = section.id;
 
         }
 
@@ -190,9 +218,8 @@ window.addEventListener("scroll", () => {
         link.classList.remove("active");
 
         if (
-
-            link.getAttribute("href") === "#" + current
-
+            link.getAttribute("href") ===
+            "#" + current
         ) {
 
             link.classList.add("active");
@@ -203,28 +230,29 @@ window.addEventListener("scroll", () => {
 
 });
 
-
-/*==================================================
+/*=========================================
     SMOOTH SCROLL
-==================================================*/
+=========================================*/
 
-navLinks.forEach(link => {
+document
+.querySelectorAll('a[href^="#"]')
+.forEach(anchor => {
 
-    link.addEventListener("click", function(e) {
+    anchor.addEventListener("click", function (e) {
 
         e.preventDefault();
 
-        const target = document.querySelector(
-
-            this.getAttribute("href")
-
-        );
+        const target =
+            document.querySelector(
+                this.getAttribute("href")
+            );
 
         if (target) {
 
             target.scrollIntoView({
 
-                behavior: "smooth"
+                behavior: "smooth",
+                block: "start"
 
             });
 
@@ -233,65 +261,113 @@ navLinks.forEach(link => {
     });
 
 });
+/*=========================================
+    REVEAL CARDS
+=========================================*/
 
-/*==================================================
-    3D PROFILE IMAGE MOVEMENT
-==================================================*/
+const revealCards = document.querySelectorAll(
 
-const profileBox = document.querySelector(".image-box");
+    ".glass-card," +
+    ".skill-card," +
+    ".project-card," +
+    ".certificate-card," +
+    ".timeline-card," +
+    ".beyond-card," +
+    ".contact-links a"
 
-if (profileBox) {
+);
 
-    document.addEventListener("mousemove", (e) => {
+revealCards.forEach(card => {
 
-        const x = (window.innerWidth / 2 - e.clientX) / 30;
-        const y = (window.innerHeight / 2 - e.clientY) / 30;
+    card.style.opacity = "0";
+    card.style.transform = "translateY(40px)";
+    card.style.transition =
+        "opacity .8s ease, transform .8s ease";
+
+});
+
+const revealObserver = new IntersectionObserver(
+
+    entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.style.opacity = "1";
+                entry.target.style.transform =
+                    "translateY(0)";
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold: .15
+    }
+
+);
+
+revealCards.forEach(card => {
+
+    revealObserver.observe(card);
+
+});
+
+/*=========================================
+    DESKTOP CHECK
+=========================================*/
+
+const isMobile =
+    window.innerWidth <= 768;
+
+/*=========================================
+    3D PROFILE TILT
+=========================================*/
+
+const profileBox =
+    document.querySelector(".image-box");
+
+if (profileBox && !isMobile) {
+
+    document.addEventListener("mousemove", e => {
+
+        const x =
+            (window.innerWidth / 2 - e.clientX) / 35;
+
+        const y =
+            (window.innerHeight / 2 - e.clientY) / 35;
+
+        profileBox.style.transition =
+            "transform .12s linear";
 
         profileBox.style.transform =
-            `rotateY(${-x}deg) rotateX(${y}deg)`;
+
+            `perspective(1200px)
+             rotateY(${-x}deg)
+             rotateX(${y}deg)
+             translateZ(20px)`;
 
     });
 
     document.addEventListener("mouseleave", () => {
 
+        profileBox.style.transition =
+            ".45s ease";
+
         profileBox.style.transform =
-            "rotateY(0deg) rotateX(0deg)";
+
+            "perspective(1200px) rotateX(0) rotateY(0)";
 
     });
 
 }
 
-/*==================================================
-    BUTTON HOVER GLOW
-==================================================*/
-
-const allButtons = document.querySelectorAll(
-    ".primary, .secondary, .project-card a, .contact-links a"
-);
-
-allButtons.forEach(button => {
-
-    button.addEventListener("mouseenter", () => {
-
-        button.style.transition = ".35s ease";
-
-    });
-
-});
-
-/*==================================================
-    PAGE LOADER
-==================================================*/
-
-window.addEventListener("load", () => {
-
-    document.body.style.opacity = "1";
-
-});
-
-/*==================================================
-    CARD HOVER EFFECT
-==================================================*/
+/*=========================================
+    3D CARD HOVER
+=========================================*/
 
 const cards = document.querySelectorAll(
 
@@ -299,114 +375,123 @@ const cards = document.querySelectorAll(
     ".skill-card," +
     ".project-card," +
     ".certificate-card," +
-    ".beyond-card," +
-    ".timeline-card"
+    ".timeline-card," +
+    ".beyond-card"
 
 );
 
-cards.forEach(card => {
+if (!isMobile) {
 
-    card.addEventListener("mousemove", (e) => {
+    cards.forEach(card => {
 
-        const rect = card.getBoundingClientRect();
+        card.addEventListener("mousemove", e => {
 
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+            const rect =
+                card.getBoundingClientRect();
 
-        const rotateX = -(y - rect.height / 2) / 18;
-        const rotateY = (x - rect.width / 2) / 18;
+            const x =
+                e.clientX - rect.left;
 
-        card.style.transform =
-            `perspective(1000px)
-             rotateX(${rotateX}deg)
-             rotateY(${rotateY}deg)
-             translateY(-8px)`;
+            const y =
+                e.clientY - rect.top;
+
+            const rotateX =
+                -(y - rect.height / 2) / 18;
+
+            const rotateY =
+                (x - rect.width / 2) / 18;
+
+            card.style.transition =
+                "transform .08s linear";
+
+            card.style.transform =
+
+                `perspective(1000px)
+                 rotateX(${rotateX}deg)
+                 rotateY(${rotateY}deg)
+                 translateY(-10px)
+                 scale(1.02)`;
+
+        });
+
+        card.addEventListener("mouseleave", () => {
+
+            card.style.transition =
+                ".45s ease";
+
+            card.style.transform =
+
+                "perspective(1000px) rotateX(0) rotateY(0) translateY(0) scale(1)";
+
+        });
 
     });
 
-    card.addEventListener("mouseleave", () => {
+}
 
-        card.style.transform =
-            "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+/*=========================================
+    FLOATING BLUR LIGHTS
+=========================================*/
+
+const blurOne =
+    document.querySelector(".blur-one");
+
+const blurTwo =
+    document.querySelector(".blur-two");
+
+if (!isMobile) {
+
+    let mouseX = 0;
+    let mouseY = 0;
+
+    document.addEventListener("mousemove", e => {
+
+        mouseX = e.clientX;
+        mouseY = e.clientY;
 
     });
 
-});
+    function animateBlur() {
 
-/*==================================================
-    PARALLAX BACKGROUND
-==================================================*/
+        const x =
+            mouseX / window.innerWidth;
 
-const blurOne = document.querySelector(".blur-one");
-const blurTwo = document.querySelector(".blur-two");
+        const y =
+            mouseY / window.innerHeight;
 
-window.addEventListener("mousemove", (e) => {
+        if (blurOne) {
 
-    const x = e.clientX / window.innerWidth;
-    const y = e.clientY / window.innerHeight;
+            blurOne.style.transform =
 
-    if (blurOne) {
-
-        blurOne.style.transform =
-            `translate(${x * 40}px, ${y * 40}px)`;
-
-    }
-
-    if (blurTwo) {
-
-        blurTwo.style.transform =
-            `translate(${-x * 40}px, ${-y * 40}px)`;
-
-    }
-
-});
-
-/*==================================================
-    ACTIVE NAVIGATION LINK
-==================================================*/
-
-
-/*==================================================
-    CONSOLE MESSAGE
-==================================================*/
-
-console.log("Portfolio Loaded Successfully");
-/*==================================================
-    SMOOTH SCROLL FOR NAVIGATION
-==================================================*/
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-
-    anchor.addEventListener("click", function (e) {
-
-        e.preventDefault();
-
-        const target = document.querySelector(this.getAttribute("href"));
-
-        if (target) {
-
-            target.scrollIntoView({
-
-                behavior: "smooth"
-
-            });
+                `translate(${x * 45}px, ${y * 45}px)`;
 
         }
 
-    });
+        if (blurTwo) {
 
-});
+            blurTwo.style.transform =
 
+                `translate(${-x * 45}px, ${-y * 45}px)`;
 
-/*==================================================
+        }
+
+        requestAnimationFrame(animateBlur);
+
+    }
+
+    animateBlur();
+
+}
+/*=========================================
     BACK TO TOP BUTTON
-==================================================*/
+=========================================*/
 
 const backToTop = document.createElement("button");
 
-backToTop.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
-
 backToTop.className = "back-to-top";
+
+backToTop.innerHTML =
+    '<i class="fa-solid fa-arrow-up"></i>';
 
 document.body.appendChild(backToTop);
 
@@ -416,9 +501,7 @@ window.addEventListener("scroll", () => {
 
         backToTop.classList.add("show");
 
-    }
-
-    else {
+    } else {
 
         backToTop.classList.remove("show");
 
@@ -431,19 +514,18 @@ backToTop.addEventListener("click", () => {
     window.scrollTo({
 
         top: 0,
-
         behavior: "smooth"
 
     });
 
 });
 
-
-/*==================================================
+/*=========================================
     SCROLL PROGRESS BAR
-==================================================*/
+=========================================*/
 
-const progressBar = document.createElement("div");
+const progressBar =
+    document.createElement("div");
 
 progressBar.className = "progress-bar";
 
@@ -451,83 +533,70 @@ document.body.appendChild(progressBar);
 
 window.addEventListener("scroll", () => {
 
-    const scrollTop = window.scrollY;
+    const scrollTop =
+        window.scrollY;
 
     const docHeight =
-
         document.documentElement.scrollHeight -
-
         document.documentElement.clientHeight;
 
-    const progress = (scrollTop / docHeight) * 100;
+    const progress =
+        (scrollTop / docHeight) * 100;
 
-    progressBar.style.width = progress + "%";
-
-});
-
-
-/*==================================================
-    IMAGE LAZY LOADING
-==================================================*/
-
-document.querySelectorAll("img").forEach(image => {
-
-    image.setAttribute("loading", "lazy");
+    progressBar.style.width =
+        progress + "%";
 
 });
 
+/*=========================================
+    BUTTON RIPPLE EFFECT
+=========================================*/
 
-/*==================================================
-    RIPPLE BUTTON EFFECT
-==================================================*/
+document.querySelectorAll(
 
-document.querySelectorAll(".primary,.secondary").forEach(button => {
+    ".primary,.secondary"
+
+).forEach(button => {
 
     button.addEventListener("click", function (e) {
 
-        const circle = document.createElement("span");
+        const circle =
+            document.createElement("span");
 
         const diameter = Math.max(
 
             this.clientWidth,
-
             this.clientHeight
 
         );
 
-        const radius = diameter / 2;
+        const radius =
+            diameter / 2;
 
         circle.style.width =
+            diameter + "px";
 
-            circle.style.height = diameter + "px";
+        circle.style.height =
+            diameter + "px";
 
         circle.style.left =
-
             e.clientX -
-
             this.getBoundingClientRect().left -
-
-            radius +
-
-            "px";
+            radius + "px";
 
         circle.style.top =
-
             e.clientY -
-
             this.getBoundingClientRect().top -
+            radius + "px";
 
-            radius +
+        circle.className = "ripple";
 
-            "px";
+        const oldRipple =
+            this.querySelector(".ripple");
 
-        circle.classList.add("ripple");
+        if (oldRipple) {
 
-        const ripple = this.getElementsByClassName("ripple")[0];
-
-        if (ripple) {
-
-            ripple.remove();
+            oldRipple.remove();
 
         }
 
@@ -537,23 +606,60 @@ document.querySelectorAll(".primary,.secondary").forEach(button => {
 
 });
 
+/*=========================================
+    BUTTON HOVER
+=========================================*/
 
-/*==================================================
-    PREVENT RIGHT CLICK (OPTIONAL)
-==================================================*/
+document.querySelectorAll(
 
-// Uncomment if you want to disable right-click
+    ".primary," +
+    ".secondary," +
+    ".project-card a," +
+    ".contact-links a"
 
-// document.addEventListener("contextmenu", e => e.preventDefault());
+).forEach(button => {
 
+    button.addEventListener("mouseenter", () => {
 
-/*==================================================
-    FINAL MESSAGE
-==================================================*/
+        button.style.transition =
+            ".35s ease";
+
+    });
+
+});
+
+/*=========================================
+    LAZY LOAD IMAGES
+=========================================*/
+
+document.querySelectorAll("img")
+
+.forEach(img => {
+
+    img.loading = "lazy";
+
+});
+
+/*=========================================
+    WINDOW RESIZE
+=========================================*/
+
+window.addEventListener("resize", () => {
+
+    document.body.style.overflowX =
+        "hidden";
+
+});
+
+/*=========================================
+    CONSOLE MESSAGE
+=========================================*/
 
 console.log("======================================");
-console.log("Ebenezer Baloyi Portfolio Loaded");
-console.log("Backend Developer Portfolio");
-console.log("GitHub API Connected");
-console.log("Animations Loaded");
+console.log("Ebenezer Portfolio Loaded");
+console.log("Animations Enabled");
+console.log("3D Effects Enabled");
+console.log("Scroll Animations Enabled");
+console.log("GitHub Projects Ready");
+console.log("Responsive Mode Enabled");
 console.log("======================================");
