@@ -62,7 +62,12 @@ body::before{
     right:-120px;
     bottom:-120px;
 }
+body.light-mode .blur-one,
+body.light-mode .blur-two{
 
+    opacity:.06;
+
+}
 #stars{
     position:fixed;
     inset:0;
@@ -2822,11 +2827,32 @@ body.light-mode a{
     color:#222;
 
 }
+body.light-mode .nav-links a{
+    color:#222;
+}
 
+body.light-mode .nav-links a:hover,
+body.light-mode .nav-links a.active{
+    color:#16a34a;
+}
+
+body.light-mode .nav-links a::after{
+    background:#16a34a;
+}
 body.light-mode .primary{
-
+    background:#22c55e;
     color:white;
+}
 
+body.light-mode .secondary{
+    background:white;
+    color:#222;
+    border:1px solid #d9d9d9;
+}
+
+body.light-mode .secondary:hover{
+    background:#22c55e;
+    color:white;
 }
 
 
@@ -2852,11 +2878,13 @@ body.light-mode .beyond-card,
 body.light-mode .timeline-card,
 body.light-mode .about-image-card{
 
-    background:white;
+    background:#ffffff;
 
     border:1px solid #dddddd;
 
     color:#222;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
 
 }
 
