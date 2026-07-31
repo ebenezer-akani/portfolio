@@ -2829,7 +2829,7 @@ body.light-mode .primary{
 
 }
 
-}
+
 body.light-mode{
 
     background:#f6f8fb;
@@ -2875,5 +2875,41 @@ body.light-mode a{
 body.light-mode .primary{
 
     color:white;
+
+}
+.contact-info{
+
+    margin-top:50px;
+    text-align:center;
+
+}
+
+.contact-info h3{
+
+    font-size:1.8rem;
+    margin-bottom:20px;
+    color:#6cff8f;
+
+}
+
+.contact-info p{
+
+    font-size:1.1rem;
+    margin:12px 0;
+    color:#bdbdbd;
+
+}
+
+.contact-info a{
+
+    color:#6cff8f;
+    text-decoration:none;
+    transition:.3s;
+
+}
+
+.contact-info a:hover{
+
+    text-decoration:underline;
 
 }
