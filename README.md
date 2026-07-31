@@ -22,7 +22,7 @@ The website focuses on modern UI design, responsiveness, smooth animations, and 
 - Scroll progress indicator
 - Back-to-top button
 - Animated cards and hover effects
--and contact information
+-and contact information where by clicking email will lead you to your email directly
 
 ---
 
