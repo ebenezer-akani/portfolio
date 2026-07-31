@@ -650,6 +650,52 @@ window.addEventListener("resize", () => {
         "hidden";
 
 });
+/*=========================================
+    DARK / LIGHT MODE
+=========================================*/
+
+const themeButton = document.createElement("button");
+
+themeButton.className = "theme-toggle";
+
+themeButton.innerHTML =
+    '<i class="fa-solid fa-moon"></i>';
+
+document.body.appendChild(themeButton);
+const currentTheme =
+    localStorage.getItem("theme");
+
+if (currentTheme === "light") {
+
+    document.body.classList.add("light-mode");
+
+    themeButton.innerHTML =
+        '<i class="fa-solid fa-sun"></i>';
+
+}
+
+themeButton.addEventListener("click", () => {
+
+    document.body.classList.toggle("light-mode");
+
+    if (document.body.classList.contains("light-mode")) {
+
+        themeButton.innerHTML =
+            '<i class="fa-solid fa-sun"></i>';
+
+        localStorage.setItem("theme","light");
+
+    }
+    else {
+
+        themeButton.innerHTML =
+            '<i class="fa-solid fa-moon"></i>';
+
+        localStorage.setItem("theme","dark");
+
+    }
+
+});
 
 /*=========================================
     CONSOLE MESSAGE

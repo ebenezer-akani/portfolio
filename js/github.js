@@ -1,6 +1,4 @@
-/* ==========================================
-   GITHUB PROJECTS
-========================================== */
+console.log("github.js loaded");
 
 const username = "ebenezer-akani";
 

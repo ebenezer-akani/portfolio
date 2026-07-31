@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
+
+
+
+
 *{
     margin:0;
     padding:0;
@@ -984,6 +988,53 @@ footer{
 /*==================================================
     BACK TO TOP
 ==================================================*/
+/*==================================================
+    THEME BUTTON
+==================================================*/
+
+.theme-toggle{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:100px;
+
+    width:55px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#6cff8f;
+
+    color:#111;
+
+    font-size:1.3rem;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999;
+
+    transition:.35s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+}
+
+.theme-toggle:hover{
+
+    transform:translateY(-6px);
+
+}
 
 .back-to-top{
     position:fixed;
@@ -1593,6 +1644,7 @@ section{
     opacity:0;
 
     transition:.35s;
+    pointer-events: none;
 
 }
 
@@ -1704,9 +1756,7 @@ section{
 
 }
 
-/*==================================================
-    GITHUB LOADING
-==================================================*/
+
 
 .loading{
 
@@ -1758,9 +1808,7 @@ section{
 
 }
 
-/*==================================================
-    MOBILE
-==================================================*/
+
 
 @media(max-width:768px){
 
@@ -1783,9 +1831,7 @@ section{
 }
 
 }
-/*==================================================
-    TIMELINE
-==================================================*/
+
 
 .timeline{
     width:min(1200px,100%);
@@ -2700,7 +2746,17 @@ footer{
     height:50px;
 
 }
+/* Theme Button */
+.theme-toggle{
 
+    width:48px;
+
+    height:48px;
+
+    right:18px;
+
+    bottom:85px;
+}
 .back-to-top{
 
     width:48px;
@@ -2718,5 +2774,106 @@ footer{
     height:3px;
 
 }
+.project-card a{
+    position: relative;
+    z-index: 100;
+    pointer-events: auto;
+}
+
+}
+body.light-mode{
+
+    background:#f6f8fb;
+
+    color:#222;
+
+}
+
+body.light-mode header{
+
+    background:rgba(255,255,255,.85);
+
+}
+
+body.light-mode .glass-card,
+body.light-mode .project-card,
+body.light-mode .skill-card,
+body.light-mode .certificate-card,
+body.light-mode .beyond-card,
+body.light-mode .timeline-card,
+body.light-mode .about-image-card{
+
+    background:white;
+
+    border:1px solid #dddddd;
+
+    color:#222;
+
+}
+
+body.light-mode p{
+
+    color:#555;
+
+}
+
+body.light-mode a{
+
+    color:#222;
+
+}
+
+body.light-mode .primary{
+
+    color:white;
+
+}
+
+}
+body.light-mode{
+
+    background:#f6f8fb;
+
+    color:#222;
+
+}
+
+body.light-mode header{
+
+    background:rgba(255,255,255,.85);
+
+}
+
+body.light-mode .glass-card,
+body.light-mode .project-card,
+body.light-mode .skill-card,
+body.light-mode .certificate-card,
+body.light-mode .beyond-card,
+body.light-mode .timeline-card,
+body.light-mode .about-image-card{
+
+    background:white;
+
+    border:1px solid #dddddd;
+
+    color:#222;
+
+}
+
+body.light-mode p{
+
+    color:#555;
+
+}
+
+body.light-mode a{
+
+    color:#222;
+
+}
+
+body.light-mode .primary{
+
+    color:white;
 
 }
