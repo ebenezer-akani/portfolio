@@ -2949,3 +2949,71 @@ body.light-mode .primary{
     text-decoration:underline;
 
 }
+
+/* Compact, stationary featured project cards */
+.projects-container.featured-projects{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px;
+    margin-top:24px;
+    align-items:stretch;
+}
+
+.featured-project-card{
+    height:auto;
+    min-height:0;
+    padding:24px;
+    border-radius:18px;
+    justify-content:flex-start;
+    overflow:hidden;
+    transition:none;
+}
+
+.featured-project-card::before{
+    display:none;
+}
+
+.featured-project-card:hover{
+    transform:none;
+    border-color:rgba(255,255,255,.08);
+    box-shadow:none;
+}
+
+.featured-project-card i{
+    font-size:2rem;
+    margin-bottom:14px;
+}
+
+.featured-project-card h3{
+    font-size:1.2rem;
+    line-height:1.4;
+    margin-bottom:12px;
+}
+
+.featured-project-card p{
+    flex:none;
+    line-height:1.6;
+    margin-bottom:14px;
+}
+
+.featured-project-card .project-info{
+    flex-wrap:wrap;
+    justify-content:flex-start;
+    gap:8px 16px;
+    margin:10px 0 16px;
+    font-size:.85rem;
+}
+
+.featured-project-card a{
+    margin-top:auto;
+}
+
+@media (max-width:700px){
+    .projects-container.featured-projects{
+        grid-template-columns:1fr;
+        gap:18px;
+    }
+
+    .featured-project-card{
+        padding:22px;
+    }
+}
